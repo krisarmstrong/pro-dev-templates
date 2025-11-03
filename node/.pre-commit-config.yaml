@@ -1,0 +1,5 @@
+repos:
+- hooks:
+  - id: prettier
+  repo: https://github.com/prettier/prettier
+  rev: 3.2.5

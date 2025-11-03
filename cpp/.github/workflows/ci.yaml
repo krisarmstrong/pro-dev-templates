@@ -1,0 +1,13 @@
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - run: sudo apt-get update && sudo apt-get install -y cmake cppcheck
+    - run: cmake -S . -B build
+    - run: cmake --build build
+    - run: cppcheck --enable=all .
+name: C++ CI
+'on':
+- push
+- pull_request

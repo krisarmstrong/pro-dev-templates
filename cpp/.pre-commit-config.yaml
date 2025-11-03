@@ -1,0 +1,5 @@
+repos:
+- hooks:
+  - id: cpplint
+  repo: https://github.com/cpplint/cpplint
+  rev: 1.6.1

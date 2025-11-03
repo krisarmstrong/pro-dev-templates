@@ -1,0 +1,12 @@
+{
+  "git": {
+    "tagName": "v${version}"
+  },
+  "npm": {
+    "publish": false
+  },
+  "hooks": {
+    "after:bump": "echo 'Version bumped to ${version}'",
+    "after:release": "echo 'Released ${version}'"
+  }
+}

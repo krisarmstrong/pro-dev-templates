@@ -1,0 +1,13 @@
+name: Nightly CI
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+
+jobs:
+  nightly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run default CI
+        uses: ./.github/workflows/ci.yml

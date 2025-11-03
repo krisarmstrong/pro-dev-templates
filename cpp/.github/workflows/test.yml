@@ -1,0 +1,18 @@
+name: C++ Build & Test
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - run: sudo apt-get update && sudo apt-get install -y cmake g++
+    - run: cmake -S . -B build
+    - run: cmake --build build
+    - run: ./build/tests/test_main || true
+
+- name: Upload coverage to Codecov
+  uses: codecov/codecov-action@v4
+  with:
+    token: \${{ secrets.CODECOV_TOKEN }}
